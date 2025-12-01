@@ -5,9 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>io.confluent</groupId>
+        <groupId>io.arenadata.confluent</groupId>
         <artifactId>rest-utils-parent</artifactId>
-        <version>7.9.1</version>
+        <version>7.9.1.1-3.9.1-2</version>
     </parent>
 
     <artifactId>kafka-schema-registry-parent</artifactId>
@@ -114,6 +114,14 @@
         <snappy.version>1.1.10.5</snappy.version>
     </properties>
 
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/arenadata/confluent-schema-registry</url>
+        </repository>
+    </distributionManagement>
+
     <repositories>
         <repository>
             <id>confluent</id>
@@ -123,6 +131,10 @@
         <repository>
             <id>jitpack.io</id>
             <url>https://jitpack.io</url>
+        </repository>
+        <repository>
+            <id>github</id>
+            <url>https://maven.pkg.github.com/arenadata/*</url>
         </repository>
     </repositories>
 
@@ -365,104 +377,104 @@
 
             <!--children-->
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-avro-serializer</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-json-serializer</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-connect-avro-data</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-connect-avro-converter</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-schema-serializer</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-schema-registry-client</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-schema-registry</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-schema-registry</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
                 <type>test-jar</type>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-streams-avro-serde</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-connect-protobuf-converter</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-protobuf-provider</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-protobuf-serializer</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-protobuf-serializer</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
                 <type>test-jar</type>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-streams-protobuf-serde</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-protobuf-types</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-connect-json-schema-converter</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-json-schema-provider</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-json-schema-serializer</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>jacoco-aggregate-schema-registry</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.confluent</groupId>
+                <groupId>io.arenadata.confluent</groupId>
                 <artifactId>kafka-streams-json-schema-serde</artifactId>
                 <version>${io.confluent.schema-registry.version}</version>
             </dependency>
