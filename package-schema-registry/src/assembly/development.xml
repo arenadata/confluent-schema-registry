@@ -13,6 +13,9 @@
         <dependencySet>
             <outputDirectory>share/java/schema-registry/</outputDirectory>
             <scope>runtime</scope>
+            <excludes>
+                <exclude>org.apache.kafka:kafka-clients</exclude>
+            </excludes>
         </dependencySet>
     </dependencySets>
 </assembly>
