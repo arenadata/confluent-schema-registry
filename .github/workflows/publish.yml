@@ -1,0 +1,63 @@
+# Licensed under the Confluent Community License (the "License"); you may not use
+# this file except in compliance with the License.  You may obtain a copy of the
+# License at
+#
+# http://www.confluent.io/confluent-community-license
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+# WARRANTIES OF ANY KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations under the License.
+
+name: Publish package to GitHub Packages
+on:
+  release:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Git tag to publish
+        required: true
+        type: string
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || '' }}
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - name: Resolve the parent POM from GitHub Packages
+        run: |
+          cat > "$RUNNER_TEMP/repositories.xml" <<'XML'
+          <settings>
+            <profiles>
+              <profile>
+                <id>arenadata</id>
+                <repositories>
+                  <repository>
+                    <id>github</id>
+                    <url>https://maven.pkg.github.com/arenadata/*</url>
+                  </repository>
+                </repositories>
+              </profile>
+            </profiles>
+            <activeProfiles><activeProfile>arenadata</activeProfile></activeProfiles>
+          </settings>
+          XML
+      - name: Publish package
+        run: >-
+          mvn --batch-mode deploy
+          -gs "$RUNNER_TEMP/repositories.xml"
+          -Pjenkins
+          -Ddependency.check.skip=true
+          -DskipTests
+          -DaltDeploymentRepository=github::default::https://maven.pkg.github.com/arenadata/confluent-schema-registry
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
